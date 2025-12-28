@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualization</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Optional: Customize additional styles */
+        body {
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mb-4">Data Visualization</h1>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Title</th>
+                        <th>ID PK</th>
+                        <th>Member ID</th>
+                        <th>Loan Amount</th>
+                        <!-- Add other column headers here -->
+                    </tr>
+                </thead>
+                <tbody id="data-table-body">
+                    <!-- Data will be populated here dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        // Fetch data from API and populate table
+        axios.get('/web_data')
+            .then(response => {
+                const data = response.data;
+
+                const tableBody = document.getElementById('data-table-body');
+
+                Object.keys(data.id_pk).forEach(key => {
+                    const newRow = document.createElement('tr');
+                    newRow.innerHTML = `
+                        <td>${data.title[key]}</td>
+                        <td>${data.id_pk[key]}</td>
+                        <td>${data.member_id[key]}</td>
+                        <td>${data.loan_amnt[key]}</td>
+                        <!-- Add other column data here -->
+                    `;
+                    tableBody.appendChild(newRow);
+                });
+            })
+            .catch(error => {
+                console.error('Error fetching data:', error);
+            });
+    </script>
+</body>
+</html>

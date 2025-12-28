@@ -1,0 +1,5 @@
+outs:
+- md5: 8df9625fc803259a7d4750946c2d4e94
+  size: 379535108
+  hash: md5
+  path: clean-loan-data 2.csv
